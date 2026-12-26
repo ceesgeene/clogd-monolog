@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Clogd\Monolog;
 
+use Clogd\Extension\Glob;
 use Clogd\SinkOption;
 use Monolog\Handler\HandlerInterface;
 
@@ -12,6 +13,10 @@ use Monolog\Handler\HandlerInterface;
  * Only declared options are read (LOG_<SINK>_<OPTION>); the factory gets them with lowercase
  * names and may return null when the sink is unavailable, such as a missing DSN. Declare an
  * option with SinkOption::secret() when its value must never show in dumps or redacted exports.
+ *
+ * A name with * or ? registers a family, such as 'file_*': every active sink it matches uses its
+ * factory and options, so the environment can add sinks of one kind (LOG_SINKS=file_errors,file_audit).
+ * A sink's own entry wins, then the first family that matches it, in the order added.
  */
 final class SinkRegistry
 {
@@ -35,7 +40,7 @@ final class SinkRegistry
 
     public function has(string $name): bool
     {
-        return isset($this->factories[self::key($name)]);
+        return $this->entry($name) !== null;
     }
 
     /** @return array<string, list<string|SinkOption>> sink => declared options, for ConfigBuilder::available() */
@@ -47,8 +52,23 @@ final class SinkRegistry
     /** @param array<string, string> $options */
     public function create(string $name, #[\SensitiveParameter] array $options): ?HandlerInterface
     {
-        $factory = $this->factories[self::key($name)] ?? null;
-        return $factory === null ? null : $factory($options);
+        $entry = $this->entry($name);
+        return $entry === null ? null : $this->factories[$entry]($options);
+    }
+
+    /** The registered name that serves a sink: its own, else the first family that matches it. */
+    private function entry(string $name): ?string
+    {
+        $key = self::key($name);
+        if (isset($this->factories[$key])) {
+            return $key;
+        }
+        foreach (array_keys($this->factories) as $entry) {
+            if (Glob::isGlob($entry) && Glob::matches($entry, $key)) {
+                return $entry;
+            }
+        }
+        return null;
     }
 
     /** The core's rule for sink names: "My-Sink" and "my_sink" are one sink. */

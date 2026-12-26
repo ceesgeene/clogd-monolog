@@ -45,6 +45,10 @@ options they read (`LOG_<SINK>_<OPTION>`); declare a secret one with `SinkOption
 Only the active sinks are built, and a sink whose factory throws is skipped and listed in
 `HandlerBuilder::errors()`.
 
+Register a family to let the environment add sinks of one kind: with
+`->add('file_*', $fileFactory, ['path'])`, `LOG_SINKS=file_errors,file_audit` builds two file
+sinks, configured through `LOG_FILE_ERRORS_PATH` and `LOG_FILE_AUDIT_PATH`.
+
 ## Development
 
 PHP 8.3 or later and Composer. Until `clogd/core` is on Packagist, point Composer at a

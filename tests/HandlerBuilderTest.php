@@ -87,6 +87,28 @@ final class HandlerBuilderTest extends TestCase
         self::assertSame(['Sink "broken" failed to build: no connection'], $this->handlers->errors());
     }
 
+    public function testAFamilyBuildsEverySinkOfItsKind(): void
+    {
+        $built = [];
+        $registry = (new SinkRegistry())->add('file_*', function (array $o) use (&$built) {
+            $handler = new TestHandler();
+            $built[$o['path'] ?? ''] = $handler;
+            return $handler;
+        }, ['path']);
+        $handlers = new HandlerBuilder($registry);
+        $config = $handlers->config()->build([
+            'LOG' => 'file_errors: error; file_all: debug',
+            'LOG_FILE_ERRORS_PATH' => 'errors.log',
+            'LOG_FILE_ALL_PATH' => 'all.log',
+        ]);
+        $logger = new Logger('app', [$handlers->build($config)]);
+        $logger->info('info');
+        $logger->error('error');
+        self::assertSame(['errors.log', 'all.log'], array_keys($built));
+        self::assertSame(['error'], self::messages($built['errors.log']));
+        self::assertSame(['info', 'error'], self::messages($built['all.log']));
+    }
+
     public function testSpansFromARecordField(): void
     {
         $config = $this->handlers->config()
