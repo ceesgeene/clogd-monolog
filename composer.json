@@ -25,7 +25,10 @@
     },
     "scripts": {
         "test": "phpunit",
-        "cs": "php-cs-fixer check --diff",
+        "cs": [
+            "php-cs-fixer check --diff",
+            "php tools/docblock-summaries.php src tests tools"
+        ],
         "cs-fix": "php-cs-fixer fix"
     }
 }

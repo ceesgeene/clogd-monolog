@@ -45,6 +45,8 @@ jobs:
           coverage: none
           tools: php-cs-fixer:3
       - run: php-cs-fixer check --diff
+      - name: One-line docblock summaries
+        run: php tools/docblock-summaries.php src tests tools
 
   text:
     name: Text
