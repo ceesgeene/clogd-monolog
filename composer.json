@@ -1,0 +1,31 @@
+{
+    "name": "clogd/monolog",
+    "description": "CLOGD (Compact Log Directives) for Monolog 3: route records to handlers through LOG_* environment variables.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["logging", "monolog", "log-level", "configuration", "environment", "clogd"],
+    "require": {
+        "php": ">=8.3",
+        "clogd/core": "^0.1",
+        "monolog/monolog": "^3.0"
+    },
+    "require-dev": {
+        "clogd/extended": "^0.1",
+        "friendsofphp/php-cs-fixer": "^3.75",
+        "phpunit/phpunit": "^10.5 || ^11.0"
+    },
+    "suggest": {
+        "clogd/extended": "Field filters, patterns and spans in directives; needed for HandlerBuilder::spansField()."
+    },
+    "autoload": {
+        "psr-4": { "Clogd\\Monolog\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "Clogd\\Monolog\\Tests\\": "tests/" }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "cs": "php-cs-fixer check --diff",
+        "cs-fix": "php-cs-fixer fix"
+    }
+}
