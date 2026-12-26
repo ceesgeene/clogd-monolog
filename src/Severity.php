@@ -26,7 +26,7 @@ final class Severity
         })->value;
     }
 
-    /** The Monolog level a severity falls in; trace maps to Debug, off to Emergency. */
+    /** Returns the Monolog level a severity falls in; trace maps to Debug, off to Emergency. */
     public static function toLevel(int $severity): Level
     {
         return match (ClogdLevel::band($severity)) {

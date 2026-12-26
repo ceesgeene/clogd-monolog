@@ -61,9 +61,12 @@ final class MonologRecord implements Record
     }
 
     /**
-     * The whole key first (Drupal placeholders such as "@name" or "%name"), then a dotted path.
+     * Looks up a field: the whole key first, then a dotted path.
+     *
+     * The whole key covers Drupal placeholders such as "@name" or "%name".
      *
      * @param array<mixed> $bag
+     *
      * @return array{bool, mixed}
      */
     private static function dig(array $bag, string $path): array

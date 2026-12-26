@@ -8,9 +8,10 @@ use Monolog\LogRecord;
 use Monolog\Processor\ProcessorInterface;
 
 /**
- * Keeps the message template before a placeholder processor fills it in, so
- * MonologRecord::template() has it for patterns and the include and exclude variables.
- * Must run BEFORE the interpolating processor (Monolog runs the last-pushed first).
+ * Keeps the message template before a placeholder processor fills it in.
+ *
+ * MonologRecord::template() then has it for patterns and the include and exclude variables. Must
+ * run BEFORE the interpolating processor (Monolog runs the last-pushed first).
  */
 final class RawMessageProcessor implements ProcessorInterface
 {

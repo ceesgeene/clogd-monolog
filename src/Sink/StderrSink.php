@@ -16,6 +16,8 @@ use Monolog\Handler\StreamHandler;
 use Monolog\Level;
 
 /**
+ * The stderr sink: a stream handler, optionally behind a per-request buffer.
+ *
  * Options (LOG_STDERR_<OPTION>):
  *   FORMAT       json (default) | line
  *   STREAM       php://stderr (default)

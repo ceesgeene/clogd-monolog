@@ -10,9 +10,10 @@ use Monolog\Handler\HandlerInterface;
 
 /**
  * Sink names mapped to lazy factories and the options each one declares.
- * Only declared options are read (LOG_<SINK>_<OPTION>); the factory gets them with lowercase
- * names and may return null when the sink is unavailable, such as a missing DSN. Declare an
- * option with SinkOption::secret() when its value must never show in dumps or redacted exports.
+ *
+ * Only declared options are read (LOG_<SINK>_<OPTION>); the factory gets them with lowercase names
+ * and may return null when the sink is unavailable, such as a missing DSN. Declare an option with
+ * SinkOption::secret() when its value must never show in dumps or redacted exports.
  *
  * A name with * or ? registers a family, such as 'file_*': every active sink it matches uses its
  * factory and options, so the environment can add sinks of one kind (LOG_SINKS=file_errors,file_audit).
@@ -56,7 +57,9 @@ final class SinkRegistry
         return $entry === null ? null : $this->factories[$entry]($options);
     }
 
-    /** The registered name that serves a sink: its own, else the first family that matches it. */
+    /**
+     * Returns the registered name that serves a sink: its own, else the first family that matches it.
+     */
     private function entry(string $name): ?string
     {
         $key = self::key($name);
@@ -71,7 +74,7 @@ final class SinkRegistry
         return null;
     }
 
-    /** The core's rule for sink names: "My-Sink" and "my_sink" are one sink. */
+    /** Returns a sink name by the core's rule: "My-Sink" and "my_sink" are one sink. */
     private static function key(string $name): string
     {
         return strtolower(str_replace('-', '_', trim($name)));

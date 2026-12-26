@@ -21,7 +21,9 @@ final class HandlerBuilder
     public function __construct(private readonly SinkRegistry $sinks) {}
 
     /**
-     * The core's builder with the registry's sinks as the available ones. Set the rest, then build():
+     * Returns the core's builder with the registry's sinks as the available ones.
+     *
+     * Set the rest, then build():
      *
      *     $config = $handlers->config()->defaults([...])->context(Context::fromSapi())->build();
      *
@@ -33,7 +35,8 @@ final class HandlerBuilder
     }
 
     /**
-     * A $toRecord for build() that reads spans from a record field, e.g. 'extra.spans'.
+     * Returns a $toRecord for build() that reads spans from a record field, e.g. 'extra.spans'.
+     *
      * Needs clogd/extended and the Spans profile in the configuration's extensions.
      *
      * @return \Closure(LogRecord): Record
@@ -44,8 +47,10 @@ final class HandlerBuilder
     }
 
     /**
-     * One handler for all active sinks. A sink whose filter passes nothing is not
-     * built; a factory that throws is skipped and recorded in errors().
+     * Builds one handler for all active sinks.
+     *
+     * A sink whose filter passes nothing is not built; a factory that throws is skipped and recorded
+     * in errors().
      *
      * @param (\Closure(LogRecord): Record)|null $toRecord how a LogRecord becomes a CLOGD record,
      *        passed to every ClogdHandler; default MonologRecord
