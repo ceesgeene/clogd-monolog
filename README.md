@@ -60,7 +60,7 @@ composer config minimum-stability dev
 composer config prefer-stable true
 composer update
 composer test
-composer cs     # PER Coding Style 3.0 and one-line docblock summaries; composer cs-fix applies the style
+composer cs     # PER Coding Style 3.0; composer cs-fix applies it
 ```
 
 ## License

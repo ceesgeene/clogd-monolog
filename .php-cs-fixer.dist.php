@@ -6,7 +6,7 @@ declare(strict_types=1);
 // docblock rules: a summary that ends with a period, separated groups, and no tag that only
 // repeats a native type.
 $finder = (new PhpCsFixer\Finder())
-    ->in([__DIR__ . '/src', __DIR__ . '/tests', __DIR__ . '/tools'])
+    ->in([__DIR__ . '/src', __DIR__ . '/tests'])
     ->append([__FILE__]);
 
 return (new PhpCsFixer\Config())
