@@ -12,6 +12,7 @@
     "require-dev": {
         "clogd/extended": "^0.1",
         "friendsofphp/php-cs-fixer": "^3.75",
+        "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^10.5 || ^11.0"
     },
     "suggest": {
@@ -26,6 +27,7 @@
     "scripts": {
         "test": "phpunit",
         "cs": "php-cs-fixer check --diff",
-        "cs-fix": "php-cs-fixer fix"
+        "cs-fix": "php-cs-fixer fix",
+        "analyse": "phpstan analyse --no-progress"
     }
 }
